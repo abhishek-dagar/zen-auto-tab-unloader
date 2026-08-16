@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Zen Auto Tab Unloader</title>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .setting {
+      margin: 24px 0;
+    }
+
+    .setting label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    input[type="number"] {
+      width: 100px;
+      padding: 8px;
+      font-size: 15px;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 9px 18px;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-left: 10px;
+      color: #28a745;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Zen Auto Tab Unloader</h1>
+
+  <div class="setting">
+    <label>
+      <input id="enabled" type="checkbox">
+      Enable automatic tab unloading
+    </label>
+
+    <div class="description">
+      Automatically unload tabs that have been inactive for the configured time.
+    </div>
+  </div>
+
+  <div class="setting">
+    <label for="timeout">
+      Unload inactive tabs after
+    </label>
+
+    <div class="description">
+      Choose how long a tab must remain inactive before it is unloaded.
+    </div>
+
+    <input
+      id="timeout"
+      type="number"
+      min="1"
+      value="10"
+    >
+
+    <select id="timeoutUnit">
+      <option value="minutes">Minutes</option>
+      <option value="hours">Hours</option>
+    </select>
+  </div>
+
+  <div class="setting">
+    <label>
+      <input id="skipPinned" type="checkbox">
+      Never unload pinned tabs
+    </label>
+  </div>
+
+  <div class="setting">
+    <label>
+      <input id="skipAudible" type="checkbox">
+      Never unload tabs playing audio
+    </label>
+  </div>
+
+  <div class="setting">
+    <label for="checkInterval">
+      Check interval
+    </label>
+
+    <div class="description">
+      How frequently the extension checks for inactive tabs.
+    </div>
+
+    <input
+      id="checkInterval"
+      type="number"
+      min="1"
+      value="1"
+    >
+
+    <span>minute(s)</span>
+  </div>
+
+  <button id="save">
+    Save Settings
+  </button>
+
+  <span id="status"></span>
+
+  <script src="options.js"></script>
+
+</body>
+</html>

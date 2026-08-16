@@ -1,0 +1,23 @@
+{
+    "manifest_version": 2,
+    "name": "Zen Auto Tab Unloader",
+    "version": "1.0.0",
+    "description": "Automatically unload inactive tabs after a configurable delay.",
+    "permissions": [
+      "tabs",
+      "storage",
+      "alarms"
+    ],
+    "background": {
+      "scripts": ["background.js"]
+    },
+    "options_ui": {
+      "page": "options.html",
+      "open_in_tab": true
+    },
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "zen-auto-tab-unloader@example.local"
+      }
+    }
+  }
